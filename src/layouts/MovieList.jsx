@@ -12,6 +12,12 @@ const MovieList = () => {
   const {movie} = useSelector(state=>state.movie)
   console.log("moive",movie)
 
+  const [search, setSearch] = useState("");
+const [sort, setSort] = useState("default");
+const [genreFilter, setGenreFilter] = useState("all");
+
+
+
   const navigate = useNavigate()
 
   const dispatch = useDispatch()
@@ -97,6 +103,26 @@ const MovieList = () => {
   // Example for a Featured Movie section (using a high-rated one)
   const featuredMovie = movies.find(m => m.id === 4);
 
+  // Filter + Search + Sort
+const filteredMovies = movie
+  ?.filter((m) =>
+    m.name.toLowerCase().includes(search.toLowerCase())
+  )
+  .filter((m) =>
+    genreFilter === "all" ? true : m.genre === genreFilter
+  )
+  .sort((a, b) => {
+    if (sort === "name-asc") return a.name.localeCompare(b.name);
+    if (sort === "name-desc") return b.name.localeCompare(a.name);
+    if (sort === "year-asc")
+      return new Date(a.movieDate) - new Date(b.movieDate);
+    if (sort === "year-desc")
+      return new Date(b.movieDate) - new Date(a.movieDate);
+    return 0;
+  });
+
+
+
   return (
     <div className="movie-dashboard">
       <header className="dashboard-header">
@@ -136,12 +162,50 @@ const MovieList = () => {
         </section>
       )}
 
+      {/* ======== Search / Sort / Filter Bar ======== */}
+<div className="filter-bar">
+  
+  <input
+    type="text"
+    placeholder="🔍 Search movies..."
+    className="filter-input"
+    value={search}
+    onChange={(e) => setSearch(e.target.value)}
+  />
+
+  <select
+    className="filter-select"
+    value={genreFilter}
+    onChange={(e) => setGenreFilter(e.target.value)}
+  >
+    <option value="all">All Genres</option>
+    <option value="Action">Action</option>
+    <option value="Drama">Drama</option>
+    <option value="Sci-Fi">Sci-Fi</option>
+    <option value="Comedy">Comedy</option>
+  </select>
+
+  <select
+    className="filter-select"
+    value={sort}
+    onChange={(e) => setSort(e.target.value)}
+  >
+    <option value="default">Sort By</option>
+    <option value="name-asc">Name (A → Z)</option>
+    <option value="name-desc">Name (Z → A)</option>
+    <option value="year-asc">Year (Oldest)</option>
+    <option value="year-desc">Year (Newest)</option>
+  </select>
+
+</div>
+
+
       <main className="movie-list-section">
         <h3 className="section-title">All Catalog Items</h3>
         
-        {movie.length > 0 ? (
+        {filteredMovies.length > 0 ? (
           <div className="movies-grid">
-            {movie.map((ele) => (
+            {filteredMovies.map((ele) => (
               <div key={ele.id} className="movie-card">
                 <div className="card-poster-wrapper">
                   <img 

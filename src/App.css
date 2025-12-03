@@ -1042,6 +1042,49 @@ body {
 }
 
 
+/* ===== Filter Bar Styling ===== */
+.filter-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  background: #161b22;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+}
+
+.filter-input {
+  flex: 1;
+  background: #0d1117;
+  border: 1px solid #30363d;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 1rem;
+}
+
+.filter-select {
+  background: #0d1117;
+  color: #fff;
+  border: 1px solid #30363d;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.filter-input:focus,
+.filter-select:focus {
+  border-color: #4c8cff;
+  outline: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .filter-bar {
+    flex-direction: column;
+  }
+}
 
 
 
